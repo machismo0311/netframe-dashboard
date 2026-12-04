@@ -338,14 +338,14 @@ def services(M):
     spec = [
         ("Proxmox Backup", "Randy:8007",  probe("randy", "pbs")),
         ("OPNsense",       "VM100·pve2",  None),            # service_health()
-        ("Pi-hole (pri)",  "pve1·.177",   probe("monitoring", "pihole")),
-        ("Pi-hole (sec)",  "pve5·.178",   gs("netframe-pihole2")),
+        ("Pi-hole (pri)",  "pve1",   probe("monitoring", "pihole")),
+        ("Pi-hole (sec)",  "pve5",   gs("netframe-pihole2")),
         ("Grafana",        "CT103·pve4",  probe("monitoring", "grafana")),
-        ("Wazuh SIEM",     "VM104·.184",  None),
-        ("Headscale",      "pve5·.186",   None),            # service_health()
+        ("Wazuh SIEM",     "VM104",  None),
+        ("Headscale",      "pve5",   None),            # service_health()
         ("Vaultwarden",    "CT102·pve3",  gs("vaultwarden")),
         ("Ollama · Qwen72B","Jarvis·GPU", probe("monitoring", "llm_router")),
-        ("Open WebUI",     "CT107·.185",  probe("monitoring", "openwebui_reach") or gs("openwebui")),
+        ("Open WebUI",     "CT107",  probe("monitoring", "openwebui_reach") or gs("openwebui")),
         ("Jellyfin",       "Randy:8096",  None),            # service_health()
         ("Home Assistant", "VM110·pve5",  None),            # service_health()
     ]

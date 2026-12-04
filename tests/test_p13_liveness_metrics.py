@@ -86,7 +86,7 @@ for m in S.WALL_MODES:
 
 # ---- 3. peer classification -------------------------------------------------------------------
 for a, want in (("127.0.0.1", "loopback"), ("127.0.1.1", "loopback"), ("::1", "loopback"),
-                ("::ffff:127.0.0.1", "loopback"), ("192.168.10.61", "remote"), ("192.168.10.133", "remote"),
+                ("::ffff:127.0.0.1", "loopback"), ("192.0.2.61", "remote"), ("192.0.2.133", "remote"),
                 ("", "remote"), (None, "remote")):
     chk("3: %r is %s" % (a, want), S._peer(a) == want)
 
