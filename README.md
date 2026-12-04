@@ -14,8 +14,9 @@ is wrong. **Read-only by design:** it observes production and cannot change it.
 > The published source, tests and fixtures still target one real estate: nodes `pve1` to
 > `pve5`, `QuarkyLab`, `Jarvis`, `Randy`, their SSH aliases and a few IDs like `CT103` and
 > `VM104`. Those names are public on purpose. To reuse it, edit the node name map and SSH
-> aliases in `serve.py` and the matching names in the HTML. IP addresses are gone from the
-> current source, tests and fixtures, but history is not rewritten, so old commits keep them.
+> aliases in `serve.py` and the matching names in the HTML. Private-LAN addresses, the WAN
+> addresses in the test fixtures and address fragments are gone from the current source, tests and
+> fixtures, but history is not rewritten, so old commits keep them.
 
 ---
 
