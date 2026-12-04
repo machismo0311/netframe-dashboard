@@ -825,7 +825,7 @@ function renderRail(m, wan){
      :'<div class="offline"><div class="big2">NOT REPORTED</div><div>service checks missing</div></div>');
   const p=m.piholeStats, ph=m.pihole;
   const pst=k=>(!ph || (ph[k]!==0 && ph[k]!==1)) ? '<span class="c-unk">?</span>' : (ph[k] ? '<span class="c-green">✔</span>' : '<span class="c-red">✖</span>');
-  const dns=panel('Pi-hole DNS','pve1 .177 · pve5 .178',
+  const dns=panel('Pi-hole DNS','pve1 · pve5',
     `<div class="bigv">PRI ${pst('primary')} · SEC ${pst('secondary')}</div>
      <div class="note">${fmt(p&&p.qpm)} q/min · ${fmt(p&&p.blocked,1,' %')} blocked · ${p&&nfmNum(p.total)!==null?p.total.toLocaleString():'—'} today</div>`);
   el('rail').innerHTML=`<div id="upsstack">${upsPanel(m,NFM_INV.ups[0])}${upsPanel(m,NFM_INV.ups[1])}</div>${wanP}${svc}${dns}`;

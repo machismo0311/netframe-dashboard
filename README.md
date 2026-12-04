@@ -9,9 +9,13 @@ is wrong. **Read-only by design:** it observes production and cannot change it.
 
 ![NetFRAME operations wall display](docs/screenshot.png)
 
-> **This doubles as a build guide.** All infrastructure specifics (IPs, hostnames) are
-> placeholders like `HV1`, `192.168.X.X`, `GPU_HOST`. Search the doc for `# CONFIGURE`
-> markers — those are the only values that change for a different estate.
+> **This doubles as a build guide.** The guide text and code samples use placeholders
+> like `HV1`, `192.168.X.X` and `GPU_HOST`, with `# CONFIGURE` marking values to change.
+> The published source, tests and fixtures still target one real estate: nodes `pve1` to
+> `pve5`, `QuarkyLab`, `Jarvis`, `Randy`, their SSH aliases and a few IDs like `CT103` and
+> `VM104`. Those names are public on purpose. To reuse it, edit the node name map and SSH
+> aliases in `serve.py` and the matching names in the HTML. IP addresses are gone from the
+> current source, tests and fixtures, but history is not rewritten, so old commits keep them.
 
 ---
 

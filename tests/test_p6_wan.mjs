@@ -25,8 +25,8 @@ const chk = (n, c) => { console.log((c ? 'PASS  ' : 'FAIL  ') + n); if (!c) fail
 const base = () => ({
   wan1: { state: 'UP', gw: 'Online', ip: '173.91.172.132', lat: 26.4, loss: 0.0,
           monitor: '8.8.8.8', gw_addr: '173.91.160.1' },
-  wan2: { state: 'UP', gw: 'Online', ip: '192.168.1.199', lat: 52.6, loss: 0.0,
-          monitor: '1.1.1.1', gw_addr: '192.168.1.1' },
+  wan2: { state: 'UP', gw: 'Online', ip: '198.51.100.199', lat: 52.6, loss: 0.0,
+          monitor: '1.1.1.1', gw_addr: '198.51.100.1' },
   failover: { armed: true, group: 'Failover', tiers: 2, active: 'wan1', active_netif: 'vtnet0' },
 });
 const notReady = d => d.state !== 'READY' && d.color !== 'var(--green)';
