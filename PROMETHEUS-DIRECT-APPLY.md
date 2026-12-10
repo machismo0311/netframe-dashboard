@@ -60,7 +60,7 @@ that used the old path breaks.
 
 ---
 
-## Part B — Repoint serve.py (Ares + Pi .133), after A3 passes
+## Part B - Repoint serve.py (Ares and the wall Pi), after A3 passes
 
 Only `prom()` changes. All of `prom_by/prom_series/prom_scalar` call it and keep the
 same return contract, so nothing else is touched. SSH is still used elsewhere
@@ -100,9 +100,10 @@ def prom(query):
 # Ares (this machine): edit already made -> restart
 systemctl --user restart netframe-dashboard.service
 
-# Pi .133: copy the same serve.py and restart the system service
-scp ~/netframe-dashboard/serve.py machismo@<REDACTED-IP>:/home/machismo/netframe-dashboard/serve.py
-ssh machismo@<REDACTED-IP> 'sudo systemctl restart netframe-dashboard.service'
+# Wall Pi: copy the same serve.py and restart the system service
+# [HOST: Ares | SHELL: machismo bash | REMOTE: wall Pi via scp and ssh | CHANGES the wall Pi]
+scp -o StrictHostKeyChecking=yes -o BatchMode=yes ~/netframe-dashboard/serve.py machismo@<REDACTED-IP>:/home/machismo/netframe-dashboard/serve.py </dev/null
+ssh -o StrictHostKeyChecking=yes -o BatchMode=yes machismo@<REDACTED-IP> 'sudo systemctl restart netframe-dashboard.service' </dev/null
 ```
 
 ### B3. Verify
@@ -125,11 +126,11 @@ display — edit `REFRESH` in serve.py on both hosts and restart. (Left at 30 fo
 ## Security note
 `<REDACTED-IP>:9090` is Prometheus with **no auth**, reachable by anything on the
 Servers/LAN. Fine for a trusted homelab. To tighten, restrict TCP/9090 on
-<REDACTED-IP> to just Ares (.152) and the Pi (.133) via the host/OPNsense firewall.
+<REDACTED-IP> to just Ares and the wall Pi via the host/OPNsense firewall.
 
 ## Follow-ups (not required)
 - Once B is stable, the `nfm-prom` wrapper on <cluster-node-4> and the `127.0.0.1:9090` line in
   the override can be retired.
-- The Pi .133 runs a *duplicate* dashboard. If Ares:8088 is your only real display,
+- The wall Pi runs a *duplicate* dashboard. If Ares:8088 is your only real display,
   consider `sudo systemctl disable --now netframe-dashboard` on the Pi instead of
   keeping two pollers.
